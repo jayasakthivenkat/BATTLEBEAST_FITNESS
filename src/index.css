@@ -1,13 +1,162 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+  /* Typography */
+  --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Orbitron', sans-serif;
+
+  /* Color Palette - Dark Luxury & Athletic Energy */
+  --bg-primary: #060608;
+  --bg-secondary: #0c0c0f;
+  --bg-tertiary: #121217;
+  
+  --accent-red: #ff3c3c;
+  --accent-red-rgb: 255, 60, 60;
+  --accent-orange: #ff6b35;
+  --accent-orange-rgb: 255, 107, 53;
+  
+  --text-primary: #ffffff;
+  --text-secondary: #9ea4b0;
+  --text-muted: #5e6470;
+  
+  /* Gradients */
+  --gradient-beast: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-orange) 100%);
+  --gradient-dark: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  --gradient-card: linear-gradient(135deg, rgba(18, 18, 23, 0.8) 0%, rgba(12, 12, 15, 0.95) 100%);
+  --gradient-overlay: linear-gradient(180deg, rgba(6, 6, 8, 0.2) 0%, rgba(6, 6, 8, 0.95) 100%);
+
+  /* UI Accents */
+  --glass-bg: rgba(12, 12, 15, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-border-active: rgba(255, 60, 60, 0.35);
+  
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.9);
+  
+  --glow-red: 0 0 20px rgba(var(--accent-red-rgb), 0.35);
+  --glow-orange: 0 0 20px rgba(var(--accent-orange-rgb), 0.35);
+  
+  /* Transitions & Animation Speed */
+  --transition-fast: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-normal: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Global Reset & Body styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--bg-primary);
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border: 2px solid var(--bg-primary);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-red);
+}
+
+/* Selection Highlight */
+::selection {
+  background-color: var(--accent-red);
+  color: var(--text-primary);
+}
+
+/* Global Elements styling resets */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-normal);
+}
+
+button {
+  border: none;
+  background: none;
+  font-family: var(--font-primary);
+  color: inherit;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+input, select, textarea {
+  font-family: var(--font-primary);
+  background: none;
+  border: none;
+  color: var(--text-primary);
+}
+
+/* CSS Utilities */
+.glassmorphism {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid var(--glass-border);
+}
+
+.text-gradient {
+  background: var(--gradient-beast);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-btn-red {
+  box-shadow: 0 4px 15px rgba(255, 60, 60, 0.2);
+}
+
+.glow-btn-red:hover {
+  box-shadow: var(--glow-red);
+}
+
+.glow-btn-orange {
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.2);
+}
+
+.glow-btn-orange:hover {
+  box-shadow: var(--glow-orange);
 }
